@@ -29,7 +29,7 @@ int main(void)
                 int k = r - (n - 1);
                 star = (j == k || j == width - 1 - k);
                 if (r == i - 1)          
-                    star = j >= n - 1 && j <= 3 * n - 3 && (j - (n - 1)) % 2 == 0;
+                star = j >= n - 1 && j <= 3 * n - 3 && (j - (n - 1)) % 2 == 0;
             }
             putchar(star ? '*' : ' ');
         }
