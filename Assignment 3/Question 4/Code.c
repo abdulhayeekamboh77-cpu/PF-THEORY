@@ -7,7 +7,7 @@ Section: BSAI-1A */
 int main(void) 
 {
     int n;
-    printf("Enter an odd value of N: ");
+    printf("Enter an odd value of n: ");
   
     if (scanf("%d", &n) != 1 || n < 3 || n % 2 == 0) 
     {
