@@ -13,14 +13,19 @@ int main(void) {
     }
     int i = 3 * n - 2, width = 4 * n - 3, c = 2 * n - 2;
 
-    for (int r = 0; r < i; r++) {
-        for (int j = 0; j < width; j++) {
+    for (int r = 0; r < i; r++) // i = Row
+    {
+        for (int j = 0; j < width; j++) // j = Column
+        {
             int star;
-            if (r < n - 1) {                   
-                star = (j == c - r || j == c + r);
-            } else if (r == n - 1) {           
+            if (r < n - 1) // r = Row number
+            {                   
+                star = (j == c - r || j == c + r); // c = Center
+            } else if (r == n - 1) 
+            {           
                 star = (j <= n - 1 || j >= 3 * n - 3);
-            } else if (r <= 2 * n - 2) {       
+            } else if (r <= 2 * n - 2) 
+            {       
                 int k = r - (n - 1);
                 star = (j == k || j == width - 1 - k);
             } else {                      
