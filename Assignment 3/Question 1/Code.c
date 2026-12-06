@@ -38,8 +38,8 @@ int neighbours(int **g, int n, int r, int c)
     for (dr = -1; dr <= 1; dr++)
         for (dc = -1; dc <= 1; dc++)
         {
-            i = r + dr; // dr = 
-            j = c + dc;
+            i = r + dr; // dr = Row offset
+            j = c + dc; // dc = Column offset
             if ((dr != 0 || dc != 0) && i >= 0 && i < n && j >= 0 && j < n)
                 count += g[i][j];
         }
@@ -59,7 +59,7 @@ void printGrid(int **g, int n)
 int main(int argc, char *argv[])
 {
     FILE *fp;
-    int n, gens, g, i, j, live, ok;
+    int n, gens, g, i, j, live, ok; // live = Neighbour number
     int **curr_grid, **next_grid, **temp;
 
     if (argc != 2)
@@ -81,7 +81,7 @@ int main(int argc, char *argv[])
     }
     curr_grid = makeGrid(n);
     next_grid = makeGrid(n);
-    ok = (curr_grid != NULL && next_grid != NULL);
+    ok = (curr_grid != NULL && next_grid != NULL); // curr_gird = Current generation
 
     for (i = 0; ok && i < n; i++)
         for (j = 0; ok && j < n; j++)
@@ -96,8 +96,8 @@ int main(int argc, char *argv[])
                 for (j = 0; j < n; j++)
                 {
                     live = neighbours(curr_grid, n, i, j);
-                    next_grid[i][j] = (live == 3 || (curr_grid[i][j] && live == 2));
-                }
+                    next_grid[i][j] = (live == 3 || (curr_grid[i][j] && live == 2)); // next_grid
+                  }
             temp = curr_grid;
             curr_grid = next_grid;
             next_grid = temp;
