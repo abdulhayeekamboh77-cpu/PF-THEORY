@@ -11,25 +11,25 @@ int main(void)
   
     if (scanf("%d", &n) != 1 || n < 3 || n % 2 == 0) 
     {
-        printf("N must be an odd number, 3 or more.\n");
+        printf("n must be an odd number\n");
         return 1;
     }
-    int rows = 2 * n - 1, width = 4 * n - 3, c = 2 * n - 2;
+    int i = 2 * n - 1, width = 4 * n - 3, c = 2 * n - 2;
 
-    for (int r = 0; r < rows; r++) 
+    for (int r = 0; r < i; r++) 
     {          
-        for (int col = 0; col < width; col++) 
+        for (int j = 0; j < width; j++) 
         {
             int star;
             if (r < n) 
             {
-                star = (col == c - 2 * r || col == c + 2 * r);
+                star = (j == c - 2 * r || j == c + 2 * r);
             } else 
             {
                 int k = r - (n - 1);
-                star = (col == k || col == width - 1 - k);
-                if (r == rows - 1)          
-                    star = col >= n - 1 && col <= 3 * n - 3 && (col - (n - 1)) % 2 == 0;
+                star = (j == k || j == width - 1 - k);
+                if (r == i - 1)          
+                    star = j >= n - 1 && j <= 3 * n - 3 && (j - (n - 1)) % 2 == 0;
             }
             putchar(star ? '*' : ' ');
         }
