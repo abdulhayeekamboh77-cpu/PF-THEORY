@@ -14,16 +14,16 @@ int main(void)
         printf("n must be an odd number\n");
         return 1;
     }
-    int i = 2 * n - 1, width = 4 * n - 3, c = 2 * n - 2;
+    int i = 2 * n - 1, width = 4 * n - 3, c = 2 * n - 2; // i = Row
 
     for (int r = 0; r < i; r++) 
     {          
-        for (int j = 0; j < width; j++) 
+        for (int j = 0; j < width; j++) // j = Column
         {
             int star;
             if (r < n) 
             {
-                star = (j == c - 2 * r || j == c + 2 * r);
+                star = (j == c - 2 * r || j == c + 2 * r); // c = Center
             } else 
             {
                 int k = r - (n - 1);
