@@ -8,5 +8,6 @@
 | SECTION | 1A                   |
 
 ## Output
-![Uploading image.png…]()
+<img width="1947" height="472" alt="image" src="https://github.com/user-attachments/assets/f096fa62-b19f-472d-80ff-ead7eea54cc6" />
+
 
