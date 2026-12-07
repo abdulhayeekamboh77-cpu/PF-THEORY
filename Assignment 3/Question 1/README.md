@@ -6,3 +6,5 @@
 | ROLL NO | 26K-0026             |
 | PROGRAM | BS-AI                |
 | SECTION | 1A                   |
+
+##Output
