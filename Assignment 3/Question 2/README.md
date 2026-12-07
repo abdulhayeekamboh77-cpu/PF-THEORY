@@ -1,5 +1,4 @@
 # QUESTION 2: 3D FAST FOURIER TRANSFORM (FFT)
-| Field   | Information          |
 |---------|----------------------|
 | NAME    | ABDUL Hayee Kamboh   |
 | ROLL NO | 26K-0026             |
