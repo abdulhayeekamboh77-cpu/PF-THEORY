@@ -8,3 +8,4 @@
 | SECTION | 1A                   |
 
 ## Output
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/434f3e32-d643-4c27-8a2f-c4c898439139" />
