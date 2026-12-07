@@ -1,4 +1,4 @@
-# Question 1: QUESTION 2: 3D FAST FOURIER TRANSFORM (FFT)
+# QUESTION 2: 3D FAST FOURIER TRANSFORM (FFT)
 | Field   | Information          |
 |---------|----------------------|
 | NAME    | ABDUL Hayee Kamboh   |
