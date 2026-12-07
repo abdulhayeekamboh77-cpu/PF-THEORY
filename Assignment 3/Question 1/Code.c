@@ -42,7 +42,7 @@ int main(int argc, char *argv[])
     if (argc != 2)
     {
         printf("Error: filename not provided.\n");
-        printf("Usage: %s input.txt\n", argv[0]);
+        printf("Usage: %s Input.txt\n", argv[0]);
         return 1;
     }
 
