@@ -3,111 +3,118 @@ Program: Conway's Game of life (DYNAMIC 2D ARRAYS & FILE I/O)
 Roll No: 26K-0026
 Section: BSAI-1A */
 
-
 #include <stdio.h>
 #include <stdlib.h>
 
-void freeGrid(int **g, int n)
+int countNeighbors(int **grid, int n, int r, int c) // Count live neighbors of cell (r, c)
 {
-    int i;
-    if (g == NULL) return;
-    for (i = 0; i < n; i++) free(g[i]); 
-    free(g);
-}
-
-int **makeGrid(int n)
-{
-    int i;
-    int **g = (int **)calloc(n, sizeof(int *));
-    if (g == NULL) return NULL;
-    for (i = 0; i < n; i++) // i = Row
+    int count = 0;
+    for (int i = -1; i <= 1; i++)
     {
-        g[i] = (int *)calloc(n, sizeof(int));
-        if (g[i] == NULL)
+        for (int j = -1; j <= 1; j++)
         {
-            freeGrid(g, n);
-            return NULL;
+            if (i == 0 && j == 0)
+                continue;         // Skip the cell itself 
+
+            int nr = r + i;
+            int nc = c + j;
+
+            if (nr >= 0 && nr < n && nc >= 0 && nc < n) // Stay inside the grid
+                count += grid[nr][nc];
         }
     }
-    return g;
-}
-
-int neighbours(int **g, int n, int r, int c)
-{
-    int count = 0, dr, dc, i, j; // j = Column
-    for (dr = -1; dr <= 1; dr++)
-        for (dc = -1; dc <= 1; dc++)
-        {
-            i = r + dr; // dr = Row offset
-            j = c + dc; // dc = Column offset
-            if ((dr != 0 || dc != 0) && i >= 0 && i < n && j >= 0 && j < n)
-                count += g[i][j];
-        }
     return count;
 }
 
-void printGrid(int **g, int n)
+void printGrid(int **grid, int n)
 {
-    int i, j;
-    for (i = 0; i < n; i++)
+    for (int i = 0; i < n; i++)
     {
-        for (j = 0; j < n; j++) printf("%d ", g[i][j]);
+        for (int j = 0; j < n; j++)
+            printf("%c ", grid[i][j] ? '*' : '.');
         printf("\n");
     }
+    printf("\n");
 }
 
 int main(int argc, char *argv[])
 {
-    FILE *fp;
-    int n, gens, g, i, j, live, ok; // live = Neighbour number
-    int **curr_grid, **next_grid, **temp;
-
     if (argc != 2)
     {
+        printf("Error: filename not provided.\n");
         printf("Usage: %s input.txt\n", argv[0]);
         return 1;
     }
-    fp = fopen(argv[1], "r");
+
+    FILE *fp = fopen(argv[1], "r");
     if (fp == NULL)
     {
-        printf("Cannot open file.\n");
+        printf("Error: cannot open file %s\n", argv[1]);
         return 1;
     }
-    if (fscanf(fp, "%d %d", &n, &gens) != 2 || n <= 0 || gens < 0)
-    {
-        printf("Bad file.\n");
-        fclose(fp);
-        return 1;
-    }
-    curr_grid = makeGrid(n);
-    next_grid = makeGrid(n);
-    ok = (curr_grid != NULL && next_grid != NULL); // curr_gird = Current generation
 
-    for (i = 0; ok && i < n; i++)
-        for (j = 0; ok && j < n; j++)
-            ok = (fscanf(fp, "%d", &curr_grid[i][j]) == 1);
+    int n, gens;
+    fscanf(fp, "%d", &n);       // Grid size 
+    fscanf(fp, "%d", &gens);    // Number of generations
+
+    int **curr_grid = (int **)malloc(n * sizeof(int *));
+    int **next_grid = (int **)malloc(n * sizeof(int *));
+    for (int i = 0; i < n; i++)
+    {
+        curr_grid[i] = (int *)malloc(n * sizeof(int));
+        next_grid[i] = (int *)malloc(n * sizeof(int));
+    }
+
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            fscanf(fp, "%d", &curr_grid[i][j]);
     fclose(fp);
 
-    if (ok)
-    {
-        for (g = 0; g < gens; g++)
-        {
-            for (i = 0; i < n; i++)
-                for (j = 0; j < n; j++)
-                {
-                    live = neighbours(curr_grid, n, i, j);
-                    next_grid[i][j] = (live == 3 || (curr_grid[i][j] && live == 2)); // next_grid
-                  }
-            temp = curr_grid;
-            curr_grid = next_grid;
-            next_grid = temp;
-            printf("Generation %d:\n", g + 1);
-            printGrid(curr_grid, n);
-        }
-    }
-    else printf("Memory or input error.\n");
+    printf("Generation 0:\n");
+    printGrid(curr_grid, n);
 
-    freeGrid(curr_grid, n);
-    freeGrid(next_grid, n);
-    return ok ? 0 : 1;
+    for (int g = 1; g <= gens; g++)
+    {
+        for (int i = 0; i < n; i++)
+        {
+            for (int j = 0; j < n; j++)
+            {
+                int neighbors = countNeighbors(curr_grid, n, i, j);
+
+                if (curr_grid[i][j] == 1)
+                {
+                
+                    if (neighbors == 2 || neighbors == 3)
+                        next_grid[i][j] = 1;
+                    else
+                        next_grid[i][j] = 0;
+                }
+                else
+                {
+                
+                    if (neighbors == 3)  // Dead cell: becomes alive with exactly 3 neighbors 
+                        next_grid[i][j] = 1;
+                    else
+                        next_grid[i][j] = 0;
+                }
+            }
+        }
+
+        int **temp = curr_grid;
+        curr_grid = next_grid;
+        next_grid = temp;
+
+        printf("Generation %d:\n", g);
+        printGrid(curr_grid, n);
+    }
+
+    for (int i = 0; i < n; i++)   //  Cleanup: free all memory
+    {
+        free(curr_grid[i]);
+        free(next_grid[i]);
+    }
+    free(curr_grid);
+    free(next_grid);
+
+    return 0;
 }
