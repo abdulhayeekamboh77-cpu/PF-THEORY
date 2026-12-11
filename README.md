@@ -1,4 +1,4 @@
 # Programming Fundamentals Theory
-## Abdul Hayee Kamboh
+## Abdul Hayee Kambohh
 ### Roll No: 26K-0026
 #### Department: BSAI-1A
