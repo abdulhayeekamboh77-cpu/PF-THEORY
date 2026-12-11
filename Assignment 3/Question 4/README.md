@@ -12,5 +12,8 @@
 
 <img width="1450" height="1280" alt="image" src="https://github.com/user-attachments/assets/8dbb2d11-7975-40e3-8275-b34ac0cc3d0b" />
 
-### Pseudocode
+## Pseudocode
 <img width="2294" height="3000" alt="Q4_1" src="https://github.com/user-attachments/assets/ac6f026c-05c5-4946-85c2-6533d0e2eaf4" />
+
+## Brainstorming & Logical Flowcharts
+<img width="2345" height="3000" alt="Q4 Flowchart_1" src="https://github.com/user-attachments/assets/f215a97e-68c0-4a2d-af1f-70d4c9bad0ea" />
