@@ -1,6 +1,6 @@
 # Assignment 2
 
-**Name:** Abdul Hayee
+**Name:** Abdul Hay
 
 **ID:** 26K-0026
 
