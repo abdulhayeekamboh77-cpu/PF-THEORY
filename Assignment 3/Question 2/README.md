@@ -14,4 +14,5 @@
 
 ### Pseudocode
 <img width="2398" height="3000" alt="Q2 Part 1_1" src="https://github.com/user-attachments/assets/cfdd2eec-6654-4696-9177-2047406ce6c0" />
+
 <img width="2430" height="3000" alt="Q2 Part 2_1" src="https://github.com/user-attachments/assets/ccb3ff78-91ea-421f-b0b6-a7b23424e18d" />
